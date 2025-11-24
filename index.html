@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Terminal | Erişim Verildi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech_Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="login-screen hacker-box" id="loginScreen">
+        <h2>ERİŞİM REDDEDİLDİ</h2>
+        <p style="color: #00ff41; margin-bottom: 25px;">$ root@access_point: > Yetkilendirme Gerekli</p>
+        
+        <form onsubmit="handleLogin(event)">
+            <input type="text" id="username" placeholder="Kullanıcı Adı..." required>
+            <input type="password" id="password" placeholder="Şifre..." required>
+            
+            <button type="submit">Erişim İste</button>
+            <p class="error-message" id="errorMessage">Hata: Geçersiz Kimlik Bilgileri. İzleniyorsunuz.</p>
+        </form>
+    </div>
+
+    <div class="main-content hacker-box" id="mainContent" style="display:none;">
+        
+        <div id="sidebar">
+            <div class="profile-section">
+                <div class="profile-img-container">
+                    <div class="profile-img"></div> 
+                </div>
+                <h3 class="profile-name">[TAKMA ADINIZ]<span class="typing-cursor"></span></h3>
+                <p style="color: #a0a0a0; font-size: 0.9rem;">Aktif Durum: Çevrimiçi</p>
+            </div>
+            
+            <h4 class="section-header">SİSTEM DURUMU</h4>
+            <div class="stat-widget" style="margin-bottom: 15px;">
+                <p class="value">IP: 192.168.1.1</p>
+                <p class="label"><i class="fas fa-lock"></i> Şifreli Bağlantı</p>
+            </div>
+            <div class="stat-widget">
+                <p class="value">Uptime: 247 Gün</p>
+                <p class="label"><i class="fas fa-signal"></i> Aktif Süre</p>
+            </div>
+            
+            <h4 class="section-header" style="margin-top: 30px;">VERİ AKTARIMI</h4>
+            <div class="file-transfer-area">
+                <input type="file" id="file-input" onchange="handleFileSelect()">
+                <label for="file-input" class="upload-btn-label">
+                    <i class="fas fa-upload"></i> DOSYA SEÇ / YÜKLE
+                </label>
+                <div id="transfer-status">
+                    <div class="status-line">$ root@user:~/upload ></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="dashboard">
+            <h4 class="section-header">ANA KONSOL | BİLGİ ÖZETİ</h4>
+            
+            <div id="stats-grid">
+                <div class="stat-widget">
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="value">42</span>
+                    <span class="label">Proje Tamamlandı</span>
+                </div>
+                <div class="stat-widget">
+                    <i class="fas fa-code"></i>
+                    <span class="value">100K+</span>
+                    <span class="label">Satır Kod Yazıldı</span>
+                </div>
+                <div class="stat-widget">
+                    <i class="fas fa-medal"></i>
+                    <span class="value">7 Yıl</span>
+                    <span class="label">Uzmanlık Deneyimi</span>
+                </div>
+                <div class="stat-widget">
+                    <i class="fas fa-bug"></i>
+                    <span class="value">0 Kritik</span>
+                    <span class="label">Son Açık Hata</span>
+                </div>
+            </div>
+
+            <h4 class="section-header">GÖREV BİLDİRİMİ (MISSION REPORT)</h4>
+            <div class="bio-text">
+                <p>$ echo "Cipher_ID: {user_alias}"</p>
+                <p>$ cat ./hakkimda.log | grep -v 'Erişim Yok'</p>
+                <br>
+                <p style="color: #ffcc00;">
+                    Yüksek seviyeli ağ ve güvenlik protokolleri uzmanıyım. Bilgi akışını kontrol etmek ve savunma sistemlerinin açıklarını analiz etmek üzerine yoğunlaşıyorum. Ben, sistemin farkında olmadığı anomalilerim.
+                </p>
+                <br>
+                <p>$ cat ./gizlilik_taahhut.conf</p>
+            </div>
+
+            <h4 class="section-header">YETENEK AĞACI | BECERİ SEVİYELERİ</h4>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <div class="label">Sistem Analizi <span>95%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="label">Python / Shell Scripting <span>88%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="label">Kriptografi <span>75%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="label">Web Teknolojileri (HTML/CSS/JS) <span>92%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
